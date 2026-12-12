@@ -32,3 +32,9 @@ Commands and exit codes, HTTP response status/body, Chrome Console screenshots, 
 
 ## Blank-page root cause (2026-12-12)
 [CI run 48941080894](https://github.com/AryanJha05/taskflow-codebase-detective/actions/runs/48941080894) captured `ReferenceError: React is not defined` from `App.jsx` in actual Chrome. React was imported explicitly afterward. The follow-up browser CI result must pass before this item is marked verified.
+
+## Final automated verification (PASS)
+
+[GitHub Actions run 48941197064](https://github.com/AryanJha05/taskflow-codebase-detective/actions/runs/48941197064) on commit `df4ca5e` completed successfully on 2026-12-12. Passed: 4 HTTP utility unit tests, Node syntax checks, isolated MongoDB seed, expanded API smoke tests, frontend production build, and Chrome DevTools Protocol browser test. The browser test explicitly rendered the login form; its root DOM contained `Welcome to TaskFlow` after importing React into `App.jsx`.
+
+**Remaining evidence:** manual screenshot walkthrough on the student's Ubuntu machine, confirmation of member forms in the student's browser and faculty demo are not recorded as executed.

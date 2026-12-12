@@ -93,3 +93,6 @@ Use [SUBMISSION_CHECKLIST.md](docs/SUBMISSION_CHECKLIST.md) to track evidence. F
 
 ## AI use disclosure
 AI assisted with code changes and drafting reports, as recorded in [AI_INTERACTION_LOG.md](docs/AI_INTERACTION_LOG.md). Students should review each change and demonstrate it independently.
+
+## Verified automated run
+[GitHub Actions run 48941197064](https://github.com/AryanJha05/taskflow-codebase-detective/actions/runs/48941197064) passed after the React import fixed the Vite development blank page. The faculty's manual demo and your local browser review remain pending; see the [test report](docs/TEST_REPORT.md).

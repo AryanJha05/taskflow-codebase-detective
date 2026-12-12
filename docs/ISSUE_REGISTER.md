@@ -1,6 +1,6 @@
 # TaskFlow — Issue Register (16 selected findings)
 
-Source baseline: `main` at `2110a5aa0d566068373bd50ae5306377112e49ba`. The assignment does **not** publish an authoritative list of 16 IDs; these are 16 source-supported findings selected for this implementation. Baseline evidence is code inspection; any runtime steps not executed locally are marked **pending verification**. Categories follow `STUDENT_ISSUE_TEMPLATE.md`.
+Source baseline: `main` at `2110a5aa0d566068373bd50ae5306377112e49ba`. The assignment does **not** publish an authoritative list of 16 IDs; these are 16 source-supported findings selected for this implementation. Baseline evidence includes code inspection. Automated API/browser checks passed at [GitHub Actions run 48941197064](https://github.com/AryanJha05/taskflow-codebase-detective/actions/runs/48941197064); local manual demonstrations remain pending. Categories follow `STUDENT_ISSUE_TEMPLATE.md`.
 
 ## TF-01 — Unauthorised project updates
 
@@ -17,7 +17,7 @@ Source baseline: `main` at `2110a5aa0d566068373bd50ae5306377112e49ba`. The assig
 - **Proposed fix:** Require owner to modify a project; allow only name, description and validated members.
 - **Implemented fix:** Require owner to modify a project; allow only name, description and validated members.
 - **Verification/test:** Unauthorised update returns 404; owner update succeeds. Integration/browser verification pending until CI and local test run.
-- **Status:** Implemented — verification pending
+- **Status:** Fixed in source; automated CI checks passed; issue-specific local manual verification pending
 
 ## TF-02 — Unauthorised project deletion
 
@@ -34,7 +34,7 @@ Source baseline: `main` at `2110a5aa0d566068373bd50ae5306377112e49ba`. The assig
 - **Proposed fix:** Find owned project before deletion.
 - **Implemented fix:** Find owned project before deletion.
 - **Verification/test:** Unrelated account gets 404. Integration/browser verification pending until CI and local test run.
-- **Status:** Implemented — verification pending
+- **Status:** Fixed in source; automated CI checks passed; issue-specific local manual verification pending
 
 ## TF-03 — Orphaned tasks and comments after project deletion
 
@@ -51,7 +51,7 @@ Source baseline: `main` at `2110a5aa0d566068373bd50ae5306377112e49ba`. The assig
 - **Proposed fix:** Delete task comments and tasks before deleting owned project.
 - **Implemented fix:** Delete task comments and tasks before deleting owned project.
 - **Verification/test:** No matching tasks/comments remain after deletion; transaction atomicity remains future enhancement. Integration/browser verification pending until CI and local test run.
-- **Status:** Implemented — verification pending
+- **Status:** Fixed in source; automated CI checks passed; issue-specific local manual verification pending
 
 ## TF-04 — Cross-project task disclosure
 
@@ -68,7 +68,7 @@ Source baseline: `main` at `2110a5aa0d566068373bd50ae5306377112e49ba`. The assig
 - **Proposed fix:** Restrict task query to readable project IDs.
 - **Implemented fix:** Restrict task query to readable project IDs.
 - **Verification/test:** Every returned task belongs to an accessible project. Integration/browser verification pending until CI and local test run.
-- **Status:** Implemented — verification pending
+- **Status:** Fixed in source; automated CI checks passed; issue-specific local manual verification pending
 
 ## TF-05 — Unauthorised task creation
 
@@ -85,7 +85,7 @@ Source baseline: `main` at `2110a5aa0d566068373bd50ae5306377112e49ba`. The assig
 - **Proposed fix:** Verify project access and assignee membership before insert.
 - **Implemented fix:** Verify project access and assignee membership before insert.
 - **Verification/test:** Inaccessible project returns 404; invalid assignee returns 400. Integration/browser verification pending until CI and local test run.
-- **Status:** Implemented — verification pending
+- **Status:** Fixed in source; automated CI checks passed; issue-specific local manual verification pending
 
 ## TF-06 — Unauthorised task updates
 
@@ -102,7 +102,7 @@ Source baseline: `main` at `2110a5aa0d566068373bd50ae5306377112e49ba`. The assig
 - **Proposed fix:** Resolve task and parent project scope before change.
 - **Implemented fix:** Resolve task and parent project scope before change.
 - **Verification/test:** Inaccessible task returns 404. Integration/browser verification pending until CI and local test run.
-- **Status:** Implemented — verification pending
+- **Status:** Fixed in source; automated CI checks passed; issue-specific local manual verification pending
 
 ## TF-07 — Task mass assignment
 
@@ -119,7 +119,7 @@ Source baseline: `main` at `2110a5aa0d566068373bd50ae5306377112e49ba`. The assig
 - **Proposed fix:** Allow only title, description, status, priority, assignee and dueDate.
 - **Implemented fix:** Allow only title, description, status, priority, assignee and dueDate.
 - **Verification/test:** Attempt to update project/createdBy has no effect. Integration/browser verification pending until CI and local test run.
-- **Status:** Implemented — verification pending
+- **Status:** Fixed in source; automated CI checks passed; issue-specific local manual verification pending
 
 ## TF-08 — Unauthorised task deletion
 
@@ -136,7 +136,7 @@ Source baseline: `main` at `2110a5aa0d566068373bd50ae5306377112e49ba`. The assig
 - **Proposed fix:** Verify readable project before deleting task.
 - **Implemented fix:** Verify readable project before deleting task.
 - **Verification/test:** Inaccessible delete returns 404; no changes. Integration/browser verification pending until CI and local test run.
-- **Status:** Implemented — verification pending
+- **Status:** Fixed in source; automated CI checks passed; issue-specific local manual verification pending
 
 ## TF-09 — Unscoped comments and nonexistent task comments
 
@@ -153,7 +153,7 @@ Source baseline: `main` at `2110a5aa0d566068373bd50ae5306377112e49ba`. The assig
 - **Proposed fix:** Require readable existing parent task.
 - **Implemented fix:** Require readable existing parent task.
 - **Verification/test:** Inaccessible/missing task returns 404. Integration/browser verification pending until CI and local test run.
-- **Status:** Implemented — verification pending
+- **Status:** Fixed in source; automated CI checks passed; issue-specific local manual verification pending
 
 ## TF-10 — User-controlled regex search
 
@@ -170,7 +170,7 @@ Source baseline: `main` at `2110a5aa0d566068373bd50ae5306377112e49ba`. The assig
 - **Proposed fix:** Escape regex metacharacters; bound search length.
 - **Implemented fix:** Escape regex metacharacters; bound search length.
 - **Verification/test:** A search for a.b matches literal a.b only. Integration/browser verification pending until CI and local test run.
-- **Status:** Implemented — verification pending
+- **Status:** Fixed in source; automated CI checks passed; issue-specific local manual verification pending
 
 ## TF-11 — Unbounded task listing
 
@@ -187,7 +187,7 @@ Source baseline: `main` at `2110a5aa0d566068373bd50ae5306377112e49ba`. The assig
 - **Proposed fix:** Bound page size to 50 and return pagination.
 - **Implemented fix:** Bound page size to 50 and return pagination.
 - **Verification/test:** Limit=1 returns at most one task with total/page data. Integration/browser verification pending until CI and local test run.
-- **Status:** Implemented — verification pending
+- **Status:** Fixed in source; automated CI checks passed; issue-specific local manual verification pending
 
 ## TF-12 — Dashboard and task-list scope disagreement
 
@@ -204,7 +204,7 @@ Source baseline: `main` at `2110a5aa0d566068373bd50ae5306377112e49ba`. The assig
 - **Proposed fix:** Count tasks in projects accessible to the caller.
 - **Implemented fix:** Count tasks in projects accessible to the caller.
 - **Verification/test:** Dashboard total equals sum of visible task status counts. Integration/browser verification pending until CI and local test run.
-- **Status:** Implemented — verification pending
+- **Status:** Fixed in source; automated CI checks passed; issue-specific local manual verification pending
 
 ## TF-13 — Pending count includes in-progress tasks
 
@@ -221,7 +221,7 @@ Source baseline: `main` at `2110a5aa0d566068373bd50ae5306377112e49ba`. The assig
 - **Proposed fix:** Count status=todo separately.
 - **Implemented fix:** Count status=todo separately.
 - **Verification/test:** pending equals todo count. Integration/browser verification pending until CI and local test run.
-- **Status:** Implemented — verification pending
+- **Status:** Fixed in source; automated CI checks passed; issue-specific local manual verification pending
 
 ## TF-14 — Dashboard loads documents just to count
 
@@ -238,7 +238,7 @@ Source baseline: `main` at `2110a5aa0d566068373bd50ae5306377112e49ba`. The assig
 - **Proposed fix:** Use indexed countDocuments queries.
 - **Implemented fix:** Use indexed countDocuments queries.
 - **Verification/test:** Inspect code and benchmark with realistic training dataset. Integration/browser verification pending until CI and local test run.
-- **Status:** Implemented — verification pending
+- **Status:** Fixed in source; automated CI checks passed; issue-specific local manual verification pending
 
 ## TF-15 — Blank frontend and lost session on refresh
 
@@ -255,7 +255,7 @@ Source baseline: `main` at `2110a5aa0d566068373bd50ae5306377112e49ba`. The assig
 - **Proposed fix:** Import React explicitly in JSX module; restore user with `GET /api/auth/me` when a saved token exists.
 - **Implemented fix:** Added React import and current-user request/invalid-token cleanup.
 - **Verification/test:** CI headless Chrome render assertion and local refresh regression; re-run required after this change.
-- **Status:** Implemented — verification pending
+- **Status:** Fixed in source; automated CI checks passed; issue-specific local manual verification pending
 
 ## TF-16 — Documented workflows absent from UI
 
@@ -272,4 +272,4 @@ Source baseline: `main` at `2110a5aa0d566068373bd50ae5306377112e49ba`. The assig
 - **Proposed fix:** Add registration, project creation/rename/delete and membership, task status/assignee editing and comments UI.
 - **Implemented fix:** Add registration, project creation/rename/delete and membership, task status/assignee editing and comments UI.
 - **Verification/test:** Verify flows manually with seeded accounts. Integration/browser verification pending until CI and local test run.
-- **Status:** Implemented — verification pending
+- **Status:** Fixed in source; automated CI checks passed; issue-specific local manual verification pending
