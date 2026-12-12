@@ -23,3 +23,6 @@
 
 ## Review and rollback
 Review the PR diff and CI checks. Revert the merge commit if regression appears. Do not paste real passwords into reports.
+
+## Targeted frontend runtime correction
+A real headless-browser failure showed `ReferenceError: React is not defined` during JSX rendering, even though Vite's production build succeeded. Explicit React import in `client/src/App.jsx` fixes the missing runtime binding. No redesign was needed.

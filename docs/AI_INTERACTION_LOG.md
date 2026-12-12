@@ -12,3 +12,5 @@
 **Prompt summary:** "Based only on the docs, solve the 16 bugs and mistakes, update the docs in required structure and push to GitHub."
 
 **Automated evidence:** [CI run 48940622492](https://github.com/AryanJha05/taskflow-codebase-detective/actions/runs/48940622492) passed backend tests, syntax, MongoDB integration and frontend Vite build. A browser render check is included in the next commit.
+
+**Runtime debugging:** Added a headless Chrome CDP check after a previous blank-page report. Its console trace pinpointed a missing React binding, which was corrected. An unrelated font-change hypothesis was reverted.

@@ -1,7 +1,7 @@
 # Bug Investigation Report
 
 ## Baseline
-The original application started from commit `2110a5aa0d566068373bd50ae5306377112e49ba`. Static code analysis identified missing project scoping and divergent frontend/backend behaviours. The user's earlier local output confirmed backend seed/start and a successful **original** Vite build, but also showed a blank frontend; its browser Console root cause was not provided. Do not treat this as a confirmed fixed issue.
+The original application started from commit `2110a5aa0d566068373bd50ae5306377112e49ba`. Static code analysis identified missing project scoping and divergent frontend/backend behaviours. The user's earlier local output confirmed backend seed/start and a successful **original** Vite build, but also showed a blank frontend; the CI headless browser later confirmed `ReferenceError: React is not defined` in App.jsx. A targeted React import fix is implemented and still requires a passing re-run.
 
 ## Scope: 16 selected findings
 
@@ -21,7 +21,7 @@ The original application started from commit `2110a5aa0d566068373bd50ae530637711
 | TF-12 | Bug | Dashboard and task-list scope disagreement | High |
 | TF-13 | Bug | Pending count includes in-progress tasks | Low |
 | TF-14 | Performance | Dashboard loads documents just to count | Medium |
-| TF-15 | Bug | Session lost after browser refresh | Medium |
+| TF-15 | Bug | Blank development page and lost session after browser refresh | Medium |
 | TF-16 | Missing Feature | Documented workflows absent from UI | Medium |
 
 Full evidence, reproduction steps, root causes and fix descriptions: [ISSUE_REGISTER.md](ISSUE_REGISTER.md). These 16 are selected findings, not an official numbered faculty bug list.

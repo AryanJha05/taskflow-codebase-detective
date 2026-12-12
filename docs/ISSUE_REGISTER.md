@@ -240,21 +240,21 @@ Source baseline: `main` at `2110a5aa0d566068373bd50ae5306377112e49ba`. The assig
 - **Verification/test:** Inspect code and benchmark with realistic training dataset. Integration/browser verification pending until CI and local test run.
 - **Status:** Implemented — verification pending
 
-## TF-15 — Session lost after browser refresh
+## TF-15 — Blank frontend and lost session on refresh
 
 - **Issue ID:** TF-15
 - **Category:** Bug
-- **Severity:** Medium
+- **Severity:** High
 - **Affected file(s):** `client/src/App.jsx`
-- **Affected function or route:** React App
-- **Description:** Original App initialised user state to null and did not restore from token.
-- **Evidence (baseline static):** Original App initialised user state to null and did not restore from token.
-- **Reproduction steps:** Log in, refresh /, inspect whether login reappears.
-- **Root cause:** Token was stored but user state was not rehydrated.
-- **Impact:** Repeated login and confusing session state.
-- **Proposed fix:** Request /auth/me with saved token; clear invalid token.
-- **Implemented fix:** Request /auth/me with saved token; clear invalid token.
-- **Verification/test:** Refresh retains valid session; expired token returns to login. Integration/browser verification pending until CI and local test run.
+- **Affected function or route:** React App / authentication bootstrapping
+- **Description:** The development page rendered an empty root element. Additionally, user state started at null after refresh even with a valid token.
+- **Evidence:** Headless Chrome on [CI run 48941080894](https://github.com/AryanJha05/taskflow-codebase-detective/actions/runs/48941080894) captured `ReferenceError: React is not defined` at `App.jsx`; baseline imported JSX hooks but not the React binding used by the development JSX transform. Initial state was also `null` without restore.
+- **Reproduction steps:** Launch Vite, open the frontend, inspect the Console (blank page); after import fix, log in and refresh.
+- **Root cause:** Classic JSX runtime required a `React` binding in the component module; initial authentication state was not rehydrated.
+- **Impact:** Page appears blank in development; valid sessions are forgotten on reload.
+- **Proposed fix:** Import React explicitly in JSX module; restore user with `GET /api/auth/me` when a saved token exists.
+- **Implemented fix:** Added React import and current-user request/invalid-token cleanup.
+- **Verification/test:** CI headless Chrome render assertion and local refresh regression; re-run required after this change.
 - **Status:** Implemented — verification pending
 
 ## TF-16 — Documented workflows absent from UI

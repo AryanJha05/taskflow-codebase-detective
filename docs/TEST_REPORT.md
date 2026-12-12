@@ -29,3 +29,6 @@ From `server/`: `npm test` (pure validation utility unit tests). With local Mong
 
 ## Evidence to attach after local runs
 Commands and exit codes, HTTP response status/body, Chrome Console screenshots, before/after DB record counts, and CI run permalink. Do not change Pending to Passed until the actual verification is complete.
+
+## Blank-page root cause (2026-12-12)
+[CI run 48941080894](https://github.com/AryanJha05/taskflow-codebase-detective/actions/runs/48941080894) captured `ReferenceError: React is not defined` from `App.jsx` in actual Chrome. React was imported explicitly afterward. The follow-up browser CI result must pass before this item is marked verified.
