@@ -2,7 +2,7 @@
 
 **Baseline:** `2110a5aa0d566068373bd50ae5306377112e49ba` on main.
 
-**Scope:** 16 selected defects/gaps in [ISSUE_REGISTER.md](ISSUE_REGISTER.md). The implementation changes are on the `fix/16-scope-verified-issues` branch pending verification and integration.
+**Scope:** 16 selected defects/gaps in [ISSUE_REGISTER.md](ISSUE_REGISTER.md). The implementation changes are on the `fix/16-scope-verified-issues` branch with automated CI verification; real local manual demonstration remains pending.
 
 ## Change groups
 1. Shared request helpers and project access checks.

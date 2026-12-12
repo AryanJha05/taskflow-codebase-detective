@@ -47,3 +47,14 @@ jobs:
       - name: Frontend production build
         working-directory: client
         run: npm run build
+
+      - name: Browser rendering smoke test
+        working-directory: client
+        run: |
+          npm run dev -- --host 127.0.0.1 > /tmp/taskflow-vite.log 2>&1 &
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:5173/ > /dev/null && break || sleep 1; done
+          BROWSER=$(command -v google-chrome || command -v chromium || command -v chromium-browser || true)
+          if [ -z "$BROWSER" ]; then echo "Chrome/Chromium unavailable"; exit 1; fi
+          "$BROWSER" --headless --no-sandbox --disable-gpu --disable-dev-shm-usage --virtual-time-budget=4000 --dump-dom http://127.0.0.1:5173/ > /tmp/taskflow-browser.html 2> /tmp/taskflow-chrome.log
+          grep -q 'Welcome to TaskFlow' /tmp/taskflow-browser.html || { cat /tmp/taskflow-chrome.log; echo "React login did not render"; exit 1; }
+          echo "React login rendered successfully."

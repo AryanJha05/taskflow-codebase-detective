@@ -2,7 +2,7 @@
 
 ## Execution provenance
 - Earlier user terminal (original code): server `npm run seed` succeeded; server `npm run dev` printed `TaskFlow API listening on 5000`; original frontend `npm run build` succeeded (89 modules). These do not verify revised code.
-- Revised code in this change: unit tests and CI workflow prepared. CI status must be checked after commit. Browser/manual database tests must run locally.
+- Revised code in this change: unit tests and CI workflow prepared. GitHub Actions run [48940622492](https://github.com/AryanJha05/taskflow-codebase-detective/actions/runs/48940622492) passed backend unit tests, syntax checks, MongoDB seed, API smoke and frontend production build on commit fb20abf. A subsequent run adds extended smoke and headless-browser render checks; verify its result before counting those as passed. Browser/manual database tests must run locally.
 
 ## Automated commands
 From `server/`: `npm test` (pure validation utility unit tests). With local MongoDB seeded and API running: `node test/smoke.mjs`. From `client/`: `npm run build`. CI workflow `.github/workflows/ci.yml` runs all three with ephemeral MongoDB service.
