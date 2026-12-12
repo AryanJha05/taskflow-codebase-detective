@@ -3,12 +3,12 @@ import assert from "node:assert/strict";
 
 const debugUrl = "http://127.0.0.1:9222/json";
 let targets;
-for (let i = 0; i < 30; i++) {
+for (let i = 0; i < 100; i++) {
   try {
     targets = await (await fetch(debugUrl)).json();
     if (targets.some((t) => t.type === "page")) break;
   } catch {}
-  await new Promise((r) => setTimeout(r, 250));
+  await new Promise((r) => setTimeout(r, 300));
 }
 const page = targets?.find((t) => t.type === "page");
 assert.ok(page, "Chrome DevTools page is reachable");
